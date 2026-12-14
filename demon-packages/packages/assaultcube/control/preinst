@@ -1,0 +1,4 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+echo "Preparing to install AssaultCube..."
+exit 0

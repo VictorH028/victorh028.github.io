@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+echo "AssaultCube installed."
+echo "Run 'assaultcube' to start the game (make sure your X11 display is running)."
+exit 0

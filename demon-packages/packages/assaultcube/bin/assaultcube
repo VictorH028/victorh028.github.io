@@ -1,0 +1,13 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Launcher for the AssaultCube Termux package.
+set -e
+
+AC_SHARE="${PREFIX}/share/assaultcube"
+AC_HOME="${HOME}/.assaultcube/v1.3"
+
+export DISPLAY="${DISPLAY:-:0}"
+
+mkdir -p "$AC_HOME"
+
+cd "$AC_SHARE"
+exec "$AC_SHARE/native_client" --home="$AC_HOME" --init "$@"

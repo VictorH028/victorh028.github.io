@@ -1,0 +1,41 @@
+{
+    "control": {
+        "Package": "assaultcube",
+        "Version": "1.3.0",
+        "Architecture": "aarch64",
+        "Maintainer": "Telegram: @demonh_rip",
+        "Homepage": "https://assault.cubers.net/",
+        "Depends": "libc++, libx11, sdl2, sdl2-image, zlib, libglvnd, openal-soft, libvorbis, termux-x11",
+        "Description": [
+            "AssaultCube is a fast, free multiplayer FPS based on the Cube engine",
+            " .",
+            " This package contains the native aarch64 client built for Termux.",
+            " Run 'assaultcube' to play (requires an X11 display, e.g. termux-x11)."
+        ]
+    },
+    "files_dir": ".",
+    "control_files_dir": "control",
+    "deb_dir": "../../",
+    "data_files": {
+        "bin/assaultcube": {
+            "source": "bin/assaultcube",
+            "perm": "755"
+        },
+        "share/assaultcube/native_client": {
+            "source": "usr/share/assaultcube/native_client",
+            "perm": "755"
+        },
+        "share/assaultcube/config": {
+            "source": "usr/share/assaultcube/config",
+            "source_recurse": true
+        },
+        "share/assaultcube/packages": {
+            "source": "usr/share/assaultcube/packages",
+            "source_recurse": true
+        },
+        "share/assaultcube/bot": {
+            "source": "usr/share/assaultcube/bot",
+            "source_recurse": true
+        }
+    }
+}

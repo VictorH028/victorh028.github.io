@@ -1,0 +1,18 @@
+Package: assaultcube
+Version: 1.3.0
+Architecture: aarch64
+Maintainer: Telegram: @demonh_rip
+Installed-Size: 55435
+Depends: libc++, libx11, sdl2, sdl2-image, zlib, libglvnd, openal-soft, libvorbis, termux-x11
+Homepage: https://assault.cubers.net/
+Description: AssaultCube is a fast, free multiplayer FPS based on the Cube engine
+ .
+ This package contains the native aarch64 client built for Termux.
+ Run 'assaultcube' to play (requires an X11 display, e.g. termux-x11).
+Filename: dists/stable/extras/binary-aarch64/assaultcube_1.3.0_aarch64.deb
+Size: 42817668
+MD5Sum: d5148f2295873efb92ad78e7df251fe3
+SHA1: 88df1803a6e2f08ed9eded2743169cf75a6467fa
+SHA256: a6245fce8fd588af77158d5e4abe2ebfd211ebcff5209db2182907054d4c48b4
+SHA512: e4fc206d6e8cb136a19fed45e072e0830a9cc611c9ef52609a061d7d96cef199cef18593d11479407a083e90826b075fbfdca06e34154b04f070de697a7704f1
+
