@@ -1,2 +1,0 @@
-#!/data/data/com.termux/files/usr/bin/sh
-java -jar $PREFIX/share/smali-lsp/smali-lsp.jar "$@"
