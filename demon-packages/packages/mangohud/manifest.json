@@ -1,0 +1,62 @@
+{
+    "control": {
+        "Package": "mangohud",
+        "Version": "0.8.5~rc1-1",
+        "Architecture": "aarch64",
+        "Maintainer": "Telegram: @demonh_rip",
+        "Homepage": "https://github.com/flightlessmango/MangoHud/",
+        "Depends": "libc++, libwayland, libx11, libxkbcommon",
+        "Description": [
+            "A Vulkan overlay layer for monitoring FPS, temperatures, CPU/GPU load and more",
+            " .",
+            " Termux aarch64 build with Android/Bionic fixes: dlsym lookup, X11 shim loading",
+            " and CPU stats via cpufreq residency.",
+            " Run 'mangohud <program>' to start a program with the overlay."
+        ]
+    },
+    "files_dir": ".",
+    "control_files_dir": "control",
+    "deb_dir": "../../",
+    "data_files": {
+        "bin/mangohud": {
+            "source": "bin/mangohud",
+            "perm": "755"
+        },
+        "bin/mangoplot": {
+            "source": "bin/mangoplot",
+            "perm": "755"
+        },
+        "lib/mangohud/libMangoHud.so": {
+            "source": "lib/mangohud/libMangoHud.so",
+            "perm": "755"
+        },
+        "lib/mangohud/libMangoHud_opengl.so": {
+            "source": "lib/mangohud/libMangoHud_opengl.so",
+            "perm": "755"
+        },
+        "lib/mangohud/libMangoHud_shim.so": {
+            "source": "lib/mangohud/libMangoHud_shim.so",
+            "perm": "755"
+        },
+        "share/doc/mangohud": {
+            "source": "usr/share/doc/mangohud",
+            "source_recurse": true
+        },
+        "share/icons/hicolor/scalable/apps/io.github.flightlessmango.mangohud.svg": {
+            "source": "usr/share/icons/hicolor/scalable/apps/io.github.flightlessmango.mangohud.svg",
+            "perm": "644"
+        },
+        "share/man/man1/mangohud.1.gz": {
+            "source": "usr/share/man/man1/mangohud.1.gz",
+            "perm": "644"
+        },
+        "share/metainfo/io.github.flightlessmango.mangohud.metainfo.xml": {
+            "source": "usr/share/metainfo/io.github.flightlessmango.mangohud.metainfo.xml",
+            "perm": "644"
+        },
+        "share/vulkan/implicit_layer.d/MangoHud.aarch64.json": {
+            "source": "usr/share/vulkan/implicit_layer.d/MangoHud.aarch64.json",
+            "perm": "644"
+        }
+    }
+}

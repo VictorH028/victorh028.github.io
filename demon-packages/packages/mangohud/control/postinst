@@ -1,0 +1,7 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Después de instalar/actualizar
+set -e
+
+echo "MangoHud instalado correctamente."
+echo "Úsalo con: mangohud <programa>   (por ejemplo: mangohud assaultcube)"
+exit 0

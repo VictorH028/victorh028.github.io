@@ -16,3 +16,22 @@ SHA1: 384e6dbdc6efd41377b256304fc0f9f51ccf65a3
 SHA256: c62c2b3c632e0c690aa2b54a4811d3700ddc780f02735e5f9e307e49cfc5a094
 SHA512: f4282d3d1055810a5b81534779f9cf92119c11da981bd1d1c10b997b873bfe3696f89466530954351ec92695758b4ba33f5e0743147fd72748cad5586a2ce785
 
+Package: mangohud
+Version: 0.8.5~rc1-1
+Architecture: aarch64
+Maintainer: Telegram: @demonh_rip
+Installed-Size: 10828
+Depends: libc++, libwayland, libx11, libxkbcommon
+Homepage: https://github.com/flightlessmango/MangoHud/
+Description: A Vulkan overlay layer for monitoring FPS, temperatures, CPU/GPU load and more
+ .
+ Termux aarch64 build with Android/Bionic fixes: dlsym lookup, X11 shim loading
+ and CPU stats via cpufreq residency.
+ Run 'mangohud <program>' to start a program with the overlay.
+Filename: dists/stable/extras/binary-aarch64/mangohud_0.8.5~rc1-1_aarch64.deb
+Size: 1630172
+MD5Sum: e82ad060d9f7083801c6f7dde0c8ebb0
+SHA1: dc521e45cd6526db6c81a7461df6e819098255e0
+SHA256: d61aaca97048ff7aeb4faa8c555b9118e0c8c44138f5d0a3273c0a09d683c54e
+SHA512: be1491822b30fd0fe316adf7bd837b38295d6f9b63ca0e52e9ccb6b288c44ad777ddf3f309193966b150aef8c37483c75c58b3694aa457c8e33ff5096095c2e0
+

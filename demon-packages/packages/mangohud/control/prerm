@@ -1,0 +1,6 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Antes de eliminar/actualizar
+set -e
+
+echo "Eliminando MangoHud..."
+exit 0

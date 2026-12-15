@@ -1,0 +1,8 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Antes de instalar/actualizar
+set -e
+
+mkdir -p "$PREFIX/lib/mangohud"
+
+echo "Preparando la instalación de MangoHud..."
+exit 0

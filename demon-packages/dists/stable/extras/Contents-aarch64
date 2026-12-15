@@ -1848,3 +1848,15 @@ data/data/com.termux/files/usr/share/assaultcube/packages/textures/zastrow/wood_
 data/data/com.termux/files/usr/share/assaultcube/packages/textures/zastrow/wood_crate_03.jpg assaultcube
 data/data/com.termux/files/usr/share/assaultcube/packages/textures/zastrow/wood_crate_10.jpg assaultcube
 data/data/com.termux/files/usr/share/assaultcube/packages/textures/zastrow/wood_crate_12.jpg assaultcube
+data/data/com.termux/files/usr/bin/mangohud                                      mangohud
+data/data/com.termux/files/usr/bin/mangoplot                                     mangohud
+data/data/com.termux/files/usr/lib/mangohud/libMangoHud.so                       mangohud
+data/data/com.termux/files/usr/lib/mangohud/libMangoHud_opengl.so                mangohud
+data/data/com.termux/files/usr/lib/mangohud/libMangoHud_shim.so                  mangohud
+data/data/com.termux/files/usr/share/doc/mangohud/MangoHud.conf.example          mangohud
+data/data/com.termux/files/usr/share/doc/mangohud/copyright                      mangohud
+data/data/com.termux/files/usr/share/doc/mangohud/presets.conf.example           mangohud
+data/data/com.termux/files/usr/share/icons/hicolor/scalable/apps/io.github.flightlessmango.mangohud.svg mangohud
+data/data/com.termux/files/usr/share/man/man1/mangohud.1.gz                      mangohud
+data/data/com.termux/files/usr/share/metainfo/io.github.flightlessmango.mangohud.metainfo.xml mangohud
+data/data/com.termux/files/usr/share/vulkan/implicit_layer.d/MangoHud.aarch64.json mangohud
