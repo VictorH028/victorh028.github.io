@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=AssaultCube
+GenericName=First-person shooter
+Comment=Fast, free multiplayer FPS based on the Cube engine
+Exec=assaultcube
+Icon=assaultcube
+Terminal=false
+Categories=Game;ActionGame;Shooter;
+Keywords=fps;shooter;game;
+StartupNotify=true

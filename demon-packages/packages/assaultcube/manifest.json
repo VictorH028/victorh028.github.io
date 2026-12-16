@@ -9,8 +9,9 @@
         "Description": [
             "AssaultCube is a fast, free multiplayer FPS based on the Cube engine",
             " .",
-            " This package contains the native aarch64 client built for Termux.",
-            " Run 'assaultcube' to play (requires an X11 display, e.g. termux-x11)."
+            " This package contains the native aarch64 client and dedicated server built for Termux.",
+            " Run 'assaultcube' to play (requires an X11 display, e.g. termux-x11).",
+            " Run 'assaultcube-server' to start a dedicated server."
         ]
     },
     "files_dir": ".",
@@ -21,9 +22,29 @@
             "source": "bin/assaultcube",
             "perm": "755"
         },
+        "bin/assaultcube-server": {
+            "source": "bin/assaultcube-server",
+            "perm": "755"
+        },
         "share/assaultcube/native_client": {
             "source": "usr/share/assaultcube/native_client",
             "perm": "755"
+        },
+        "share/assaultcube/native_server": {
+            "source": "usr/share/assaultcube/native_server",
+            "perm": "755"
+        },
+        "share/applications/assaultcube.desktop": {
+            "source": "usr/share/applications/assaultcube.desktop",
+            "perm": "644"
+        },
+        "share/icons/hicolor/256x256/apps/assaultcube.png": {
+            "source": "usr/share/icons/hicolor/256x256/apps/assaultcube.png",
+            "perm": "644"
+        },
+        "share/man/man1/assaultcube.1": {
+            "source": "usr/share/man/man1/assaultcube.1",
+            "perm": "644"
         },
         "share/assaultcube/config": {
             "source": "usr/share/assaultcube/config",

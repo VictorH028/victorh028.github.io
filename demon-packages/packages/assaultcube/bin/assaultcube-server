@@ -1,0 +1,10 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Launcher for the AssaultCube dedicated server in the Termux package.
+set -e
+
+AC_SHARE="${PREFIX}/share/assaultcube"
+
+mkdir -p "$AC_SHARE/logs" "$AC_SHARE/demos"
+
+cd "$AC_SHARE"
+exec "$AC_SHARE/native_server" -Cconfig/servercmdline.txt "$@"

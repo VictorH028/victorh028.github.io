@@ -1,0 +1,97 @@
+.TH ASSAULTCUBE 1 "2026-12-16" "1.3.0" "AssaultCube"
+.SH NAME
+assaultcube \- fast, free multiplayer FPS based on the Cube engine
+.SH SYNOPSIS
+.B assaultcube
+.RI [ options ]
+.br
+.B assaultcube-server
+.RI [ options ]
+.SH DESCRIPTION
+.B AssaultCube
+is a fast-paced multiplayer first-person shooter. This package provides the
+native aarch64 client and a dedicated server built for Termux, together with
+the game assets and a Termux performance profile.
+.PP
+Launch it from the desktop icon, from the
+.B Games
+menu, or by typing
+.B assaultcube
+in a terminal. An X11 display is required (for example
+.BR termux-x11 ).
+.SH TERMUX SETUP
+Start the X11 server before launching the game:
+.PP
+.nf
+.RS
+termux-x11 :0 &
+.RE
+.fi
+.PP
+The launcher sets
+.B DISPLAY
+to
+.B :0
+when it is not already set and creates the profile directory
+.IR $HOME/.assaultcube/v1.3 .
+.PP
+The included
+.I config/autoexec.cfg
+applies a low-resolution, low-quality profile tuned for software/virgl
+rendering on Android. Edit that file to change resolution or quality.
+.SH FILES
+.TP
+.I $PREFIX/share/assaultcube/native_client
+Game client binary.
+.TP
+.I $PREFIX/share/assaultcube/native_server
+Dedicated server binary.
+.TP
+.I $PREFIX/share/assaultcube/config
+Default game configuration, including the Termux
+.IR autoexec.cfg .
+.TP
+.I $PREFIX/share/assaultcube/packages
+Game assets (maps, textures, sounds).
+.TP
+.I $PREFIX/share/assaultcube/bot
+Bot data.
+.TP
+.I $HOME/.assaultcube/v1.3
+Writable user profile (settings, demos, logs).
+.TP
+.I $HOME/Desktop/assaultcube.desktop
+Desktop shortcut.
+.TP
+.I $PREFIX/share/applications/assaultcube.desktop
+Menu entry shown under Games.
+.SH SERVER
+.B assaultcube-server
+starts a dedicated server using
+.IR $PREFIX/share/assaultcube/config/servercmdline.txt .
+The example private key in that file makes the server LAN-only; generate a
+private key and pass it with
+.B -Y
+to make it public.
+.PP
+To choose a port, pass the switch and its value as one quoted argument, for
+example:
+.PP
+.nf
+.RS
+assaultcube-server "-f 28765"
+.RE
+.fi
+.SH OPTIONS
+The client accepts AssaultCube command-line switches such as
+.B --home=DIR
+to select the profile directory and
+.B --init
+to run the first-start initialization. The server accepts the dedicated
+server switches documented in
+.IR config/servercmdline.txt .
+.SH SEE ALSO
+.BR termux-x11 (1),
+.BR dpkg (8)
+.SH AUTHOR
+Packaged for Termux by Telegram: @demonh_rip.

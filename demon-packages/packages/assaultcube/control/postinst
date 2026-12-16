@@ -1,5 +1,41 @@
 #!/data/data/com.termux/files/usr/bin/bash
 set -e
+
+AC_HOME="${HOME:-/data/data/com.termux/files/home}/.assaultcube/v1.3"
+AC_SHARE="${PREFIX}/share/assaultcube"
+
+# El juego lee config/autoexec.cfg desde su directorio home.
+# Instalar el perfil de Termux incluido en el paquete solo si el usuario
+# no tiene ya un autoexec.cfg propio (para no sobrescribir sus ajustes).
+mkdir -p "$AC_HOME/config"
+if [ ! -f "$AC_HOME/config/autoexec.cfg" ] && [ -f "$AC_SHARE/config/autoexec.cfg" ]; then
+    cp "$AC_SHARE/config/autoexec.cfg" "$AC_HOME/config/autoexec.cfg"
+fi
+
+# Acceso directo en el escritorio (XFCE lee los .desktop de ~/Desktop).
+DESKTOP_SOURCE="${PREFIX}/share/applications/assaultcube.desktop"
+DESKTOP_SHORTCUT="${HOME:-/data/data/com.termux/files/home}/Desktop/assaultcube.desktop"
+if [ -f "$DESKTOP_SOURCE" ]; then
+    mkdir -p "$(dirname "$DESKTOP_SHORTCUT")"
+    cp "$DESKTOP_SOURCE" "$DESKTOP_SHORTCUT"
+    chmod 755 "$DESKTOP_SHORTCUT"
+fi
+
+# Asegura que XFCE muestre los iconos de archivos/lanzadores en el escritorio.
+# Solo lo activa si el usuario no habia configurado este valor.
+if command -v xfconf-query >/dev/null 2>&1; then
+    if ! xfconf-query -c xfce4-desktop -p /desktop-icons/style >/dev/null 2>&1; then
+        xfconf-query -c xfce4-desktop -np /desktop-icons/style -t int -s 2 >/dev/null 2>&1 || true
+    fi
+fi
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database "${PREFIX}/share/applications" >/dev/null 2>&1 || true
+fi
+if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -f -t "${PREFIX}/share/icons/hicolor" >/dev/null 2>&1 || true
+fi
+
 echo "AssaultCube installed."
-echo "Run 'assaultcube' to start the game (make sure your X11 display is running)."
+echo "Run 'assaultcube' to start the game (use the desktop icon or 'assaultcube' in a terminal)."
 exit 0
