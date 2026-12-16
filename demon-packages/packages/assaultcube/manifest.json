@@ -5,7 +5,7 @@
         "Architecture": "aarch64",
         "Maintainer": "Telegram: @demonh_rip",
         "Homepage": "https://assault.cubers.net/",
-        "Depends": "libc++, libx11, sdl2, sdl2-image, zlib, libglvnd, openal-soft, libvorbis, termux-x11",
+        "Depends": "libc++, libx11, sdl2, sdl2-image, zlib, libglvnd, mesa, openal-soft, libvorbis, termux-x11, virglrenderer-android",
         "Description": [
             "AssaultCube is a fast, free multiplayer FPS based on the Cube engine",
             " .",

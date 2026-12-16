@@ -7,6 +7,41 @@ AC_HOME="${HOME}/.assaultcube/v1.3"
 
 export DISPLAY="${DISPLAY:-:0}"
 
+# Usa el GPU Mali del dispositivo mediante virgl/ANGLE-Vulkan en lugar de llvmpipe.
+# El servidor se reinicia en cada arranque: una conexion anterior cortada deja
+# el socket presente, pero el renderer muere con "lost connection".
+VSERVER="${PREFIX}/bin/virgl_test_server_android"
+VSOCK="${PREFIX}/tmp/.virgl_test"
+restart_virgl() {
+    [ -x "$VSERVER" ] || return 0
+
+    # Cierra cualquier servidor virgl que ya este corriendo.
+    for p in $(pidof virgl_test_server_android 2>/dev/null || true); do
+        kill "$p" 2>/dev/null || true
+    done
+    i=0
+    while pidof virgl_test_server_android >/dev/null 2>&1 && [ "$i" -lt 20 ]; do
+        sleep 0.2
+        i=$((i + 1))
+    done
+    for p in $(pidof virgl_test_server_android 2>/dev/null || true); do
+        kill -9 "$p" 2>/dev/null || true
+    done
+
+    rm -f "$VSOCK"
+    nohup "$VSERVER" --angle-vulkan --multi-clients >/dev/null 2>&1 &
+    for i in 1 2 3 4 5 6 7 8 9 10; do
+        [ -S "$VSOCK" ] && break
+        sleep 0.5
+    done
+    if [ -S "$VSOCK" ]; then
+        export GALLIUM_DRIVER=virpipe
+        export MESA_GL_VERSION_OVERRIDE=4.6
+        export MESA_GLSL_VERSION_OVERRIDE=460
+    fi
+}
+restart_virgl
+
 mkdir -p "$AC_HOME"
 
 cd "$AC_SHARE"

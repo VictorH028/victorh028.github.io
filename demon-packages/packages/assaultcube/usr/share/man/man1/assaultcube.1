@@ -35,6 +35,22 @@ to
 when it is not already set and creates the profile directory
 .IR $HOME/.assaultcube/v1.3 .
 .PP
+The package depends on
+.B virglrenderer-android
+and
+.BR mesa .
+The launcher closes any running
+.B virgl_test_server_android
+process and starts a fresh one with
+.B --angle-vulkan --multi-clients
+on every launch, then selects
+.B GALLIUM_DRIVER=virpipe
+so OpenGL is rendered through the device GPU (ANGLE/Vulkan/Mali) instead of
+the llvmpipe CPU renderer. ANGLE's GL backend drops texture uploads and makes
+menu text invisible, so the Vulkan backend is used instead. Unset
+.B GALLIUM_DRIVER
+before launching to force the llvmpipe fallback.
+.PP
 The included
 .I config/autoexec.cfg
 applies a low-resolution, low-quality profile tuned for software/virgl
