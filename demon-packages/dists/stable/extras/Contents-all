@@ -1,5 +1,17 @@
 data/data/com.termux/files/usr/bin/apkeditor                                     apkeditor
 data/data/com.termux/files/usr/share/apkeditor/apkeditor.jar                     apkeditor
+data/data/com.termux/files/usr/bin/mangohud                                      mangohud
+data/data/com.termux/files/usr/bin/mangoplot                                     mangohud
+data/data/com.termux/files/usr/lib/mangohud/libMangoHud.so                       mangohud
+data/data/com.termux/files/usr/lib/mangohud/libMangoHud_opengl.so                mangohud
+data/data/com.termux/files/usr/lib/mangohud/libMangoHud_shim.so                  mangohud
+data/data/com.termux/files/usr/share/doc/mangohud/MangoHud.conf.example          mangohud
+data/data/com.termux/files/usr/share/doc/mangohud/copyright                      mangohud
+data/data/com.termux/files/usr/share/doc/mangohud/presets.conf.example           mangohud
+data/data/com.termux/files/usr/share/icons/hicolor/scalable/apps/io.github.flightlessmango.mangohud.svg mangohud
+data/data/com.termux/files/usr/share/man/man1/mangohud.1.gz                      mangohud
+data/data/com.termux/files/usr/share/metainfo/io.github.flightlessmango.mangohud.metainfo.xml mangohud
+data/data/com.termux/files/usr/share/vulkan/implicit_layer.d/MangoHud.aarch64.json mangohud
 data/data/com.termux/files/usr/bin/nljson                                        nljson
 data/data/com.termux/files/usr/bin/smali-lsp                                     smali-lsp
 data/data/com.termux/files/usr/share/smali-lsp/smali-lsp.jar                     smali-lsp

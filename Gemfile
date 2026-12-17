@@ -35,3 +35,7 @@ gem 'jekyll-toc'
 gem "minimal-mistakes-jekyll"
 gem  "webrick"
 gem  "faraday-retry"
+
+gem "csv", "~> 3.3"
+
+gem "bigdecimal", "~> 4.1"

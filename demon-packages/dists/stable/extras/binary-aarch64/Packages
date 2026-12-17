@@ -2,19 +2,20 @@ Package: assaultcube
 Version: 1.3.0
 Architecture: aarch64
 Maintainer: Telegram: @demonh_rip
-Installed-Size: 54775
-Depends: libc++, libx11, sdl2, sdl2-image, zlib, libglvnd, openal-soft, libvorbis, termux-x11
+Installed-Size: 56117
+Depends: libc++, libx11, sdl2, sdl2-image, zlib, libglvnd, mesa, openal-soft, libvorbis, termux-x11, virglrenderer-android
 Homepage: https://assault.cubers.net/
 Description: AssaultCube is a fast, free multiplayer FPS based on the Cube engine
  .
- This package contains the native aarch64 client built for Termux.
+ This package contains the native aarch64 client and dedicated server built for Termux.
  Run 'assaultcube' to play (requires an X11 display, e.g. termux-x11).
+ Run 'assaultcube-server' to start a dedicated server.
 Filename: dists/stable/extras/binary-aarch64/assaultcube_1.3.0_aarch64.deb
-Size: 42680132
-MD5Sum: de0aa6166cef7d76b1845c3d94e2e5e2
-SHA1: 384e6dbdc6efd41377b256304fc0f9f51ccf65a3
-SHA256: c62c2b3c632e0c690aa2b54a4811d3700ddc780f02735e5f9e307e49cfc5a094
-SHA512: f4282d3d1055810a5b81534779f9cf92119c11da981bd1d1c10b997b873bfe3696f89466530954351ec92695758b4ba33f5e0743147fd72748cad5586a2ce785
+Size: 42930808
+MD5Sum: dd8adbf41ba21590d5d45ee09664f191
+SHA1: 7b4e9b24dcd6553eaf2fa55437d302976e105c83
+SHA256: c485b3aa3fdc9aa27fc0fba53cd354fed389aacc97cb702e548ec8cf1c4065a7
+SHA512: 08b41fe2a7a6a2afc29ce3d8c2e6b780e4b130cd656582a59a4b8930e5428dfc54e67a7df52fd666ce8018387155cacc761a4a1369a557a824e04731cf8be6cb
 
 Package: mangohud
 Version: 0.8.5~rc1-1

@@ -2,7 +2,7 @@
     "control": {
         "Package": "mangohud",
         "Version": "0.8.5~rc1-1",
-        "Architecture": "aarch64",
+        "Architecture": "all",
         "Maintainer": "Telegram: @demonh_rip",
         "Homepage": "https://github.com/flightlessmango/MangoHud/",
         "Depends": "libc++, libwayland, libx11, libxkbcommon",
