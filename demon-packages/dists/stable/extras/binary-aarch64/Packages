@@ -1,5 +1,5 @@
 Package: assaultcube
-Version: 1.3.0
+Version: 1.3.1
 Architecture: aarch64
 Maintainer: Telegram: @demonh_rip
 Installed-Size: 56117
@@ -10,29 +10,10 @@ Description: AssaultCube is a fast, free multiplayer FPS based on the Cube engin
  This package contains the native aarch64 client and dedicated server built for Termux.
  Run 'assaultcube' to play (requires an X11 display, e.g. termux-x11).
  Run 'assaultcube-server' to start a dedicated server.
-Filename: dists/stable/extras/binary-aarch64/assaultcube_1.3.0_aarch64.deb
-Size: 42930808
-MD5Sum: dd8adbf41ba21590d5d45ee09664f191
-SHA1: 7b4e9b24dcd6553eaf2fa55437d302976e105c83
-SHA256: c485b3aa3fdc9aa27fc0fba53cd354fed389aacc97cb702e548ec8cf1c4065a7
-SHA512: 08b41fe2a7a6a2afc29ce3d8c2e6b780e4b130cd656582a59a4b8930e5428dfc54e67a7df52fd666ce8018387155cacc761a4a1369a557a824e04731cf8be6cb
-
-Package: mangohud
-Version: 0.8.5~rc1-1
-Architecture: aarch64
-Maintainer: Telegram: @demonh_rip
-Installed-Size: 10828
-Depends: libc++, libwayland, libx11, libxkbcommon
-Homepage: https://github.com/flightlessmango/MangoHud/
-Description: A Vulkan overlay layer for monitoring FPS, temperatures, CPU/GPU load and more
- .
- Termux aarch64 build with Android/Bionic fixes: dlsym lookup, X11 shim loading
- and CPU stats via cpufreq residency.
- Run 'mangohud <program>' to start a program with the overlay.
-Filename: dists/stable/extras/binary-aarch64/mangohud_0.8.5~rc1-1_aarch64.deb
-Size: 1630172
-MD5Sum: e82ad060d9f7083801c6f7dde0c8ebb0
-SHA1: dc521e45cd6526db6c81a7461df6e819098255e0
-SHA256: d61aaca97048ff7aeb4faa8c555b9118e0c8c44138f5d0a3273c0a09d683c54e
-SHA512: be1491822b30fd0fe316adf7bd837b38295d6f9b63ca0e52e9ccb6b288c44ad777ddf3f309193966b150aef8c37483c75c58b3694aa457c8e33ff5096095c2e0
+Filename: dists/stable/extras/binary-aarch64/assaultcube_1.3.1_aarch64.deb
+Size: 42934060
+MD5Sum: 393de1a312baffcda32d952ce63383a6
+SHA1: e37c3a8752ffd32827d20297f04296e767e1db02
+SHA256: 27e526b2a0fec5713e1bf7ee4885621217e7a05f80b0e7ef0296115a9fc2a740
+SHA512: 325228d9a3b19ccb7011f0ccb9b4fc9ccb7deb6976266e88bb8f8c85cd1db2a5f9b306e03ed4bae6102017b20edfa95dc4efb195eee4ac082b31bc0d070d41ce
 
