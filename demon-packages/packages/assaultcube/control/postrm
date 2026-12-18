@@ -1,0 +1,26 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -e
+
+AC_HOME="${HOME:-/data/data/com.termux/files/home}/.assaultcube/v1.3"
+DESKTOP_SHORTCUT="${HOME:-/data/data/com.termux/files/home}/Desktop/assaultcube.desktop"
+
+case "$1" in
+  remove|purge)
+    # Eliminar acceso directo creado por postinst
+    rm -f "$DESKTOP_SHORTCUT"
+
+    # Eliminar config instalada por el paquete (el autoexec del usuario se
+    # preserva en actualizaciones porque postinst no lo sobrescribe).
+    rm -f "$AC_HOME/config/autoexec.cfg"
+
+    # Limpiar directorios solo si quedaron vacíos
+    rmdir "$AC_HOME/config" 2>/dev/null || true
+    rmdir "$AC_HOME" 2>/dev/null || true
+    rmdir "${HOME:-/data/data/com.termux/files/home}/.assaultcube" 2>/dev/null || true
+    ;;
+  upgrade|failed-upgrade|abort-install|abort-upgrade|disappear)
+    # No borrar nada en actualizaciones: postinst conserva autoexec.cfg del usuario.
+    ;;
+esac
+
+exit 0
