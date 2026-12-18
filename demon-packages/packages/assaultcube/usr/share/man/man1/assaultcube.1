@@ -39,17 +39,31 @@ The package depends on
 .B virglrenderer-android
 and
 .BR mesa .
-The launcher closes any running
+By default the launcher closes any running
 .B virgl_test_server_android
 process and starts a fresh one with
 .B --angle-vulkan --multi-clients
 on every launch, then selects
 .B GALLIUM_DRIVER=virpipe
-so OpenGL is rendered through the device GPU (ANGLE/Vulkan/Mali) instead of
-the llvmpipe CPU renderer. ANGLE's GL backend drops texture uploads and makes
-menu text invisible, so the Vulkan backend is used instead. Unset
-.B GALLIUM_DRIVER
-before launching to force the llvmpipe fallback.
+so OpenGL is rendered through the device GPU (ANGLE/Vulkan/Mali). The server
+is started with
+.B LD_LIBRARY_PATH=/system/lib64:$PREFIX/lib ;
+without this, ANGLE cannot load Android's
+.B libbinder_ndk.so
+and virgl fails to initialize. Server output is written to
+.IR $PREFIX/tmp/virgl_test_server.log .
+.PP
+.B AC_VIRGL_BACKEND
+selects the ANGLE backend:
+.B vulkan
+(default, fastest here),
+.B gl
+(alternative; may drop texture uploads), or
+.B null
+(debugging only). Set
+.B AC_GL=software
+to explicitly force llvmpipe; there is no automatic software fallback, because
+llvmpipe is too slow for the game.
 .PP
 The included
 .I config/autoexec.cfg
@@ -83,21 +97,63 @@ Desktop shortcut.
 Menu entry shown under Games.
 .SH SERVER
 .B assaultcube-server
-starts a dedicated server using
-.IR $PREFIX/share/assaultcube/config/servercmdline.txt .
-The example private key in that file makes the server LAN-only; generate a
-private key and pass it with
-.B -Y
-to make it public.
-.PP
-To choose a port, pass the switch and its value as one quoted argument, for
-example:
+changes to
+.I $PREFIX/share/assaultcube
+and starts the dedicated server with
+.BR native_server " " -Cconfig/servercmdline.txt .
+Extra arguments are appended, for example:
 .PP
 .nf
 .RS
 assaultcube-server "-f 28765"
 .RE
 .fi
+.PP
+The packaged
+.I config/servercmdline.txt
+is a LAN-only configuration (no
+.BR -m ,
+no private key). For a public server, register a 32-byte private server key
+and set
+.B -m
+and
+.BR -Y " " <key> ;
+do not use the example
+.I AAAAAAAAA...
+key (the server rejects it). See
+.I https://assault.cubers.net/docs/server.html
+for details.
+.PP
+Common options (one per line in
+.IR config/servercmdline.txt ,
+or as command-line arguments):
+.B -n
+server description,
+.B -o
+MOTD,
+.B -c
+max clients (1..16, default 6),
+.B -f
+UDP port (default 28763),
+.B -p
+server password,
+.B -r
+map rotation file,
+.B -P
+voting permissions,
+.B -V
+verbose logging.
+.PP
+Logs and demos are written under
+.I $PREFIX/share/assaultcube/logs
+and
+.IR $PREFIX/share/assaultcube/demos .
+The server also reads
+.IR config/maprot.cfg ,
+.IR config/serverpwd.cfg ,
+.IR config/serverblacklist.cfg ,
+and related files from
+.IR $PREFIX/share/assaultcube .
 .SH OPTIONS
 The client accepts AssaultCube command-line switches such as
 .B --home=DIR

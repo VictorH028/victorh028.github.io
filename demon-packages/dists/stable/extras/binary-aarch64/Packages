@@ -2,7 +2,7 @@ Package: assaultcube
 Version: 1.3.1
 Architecture: aarch64
 Maintainer: Telegram: @demonh_rip
-Installed-Size: 56117
+Installed-Size: 56115
 Depends: libc++, libx11, sdl2, sdl2-image, zlib, libglvnd, mesa, openal-soft, libvorbis, termux-x11, virglrenderer-android
 Homepage: https://assault.cubers.net/
 Description: AssaultCube is a fast, free multiplayer FPS based on the Cube engine
@@ -11,9 +11,9 @@ Description: AssaultCube is a fast, free multiplayer FPS based on the Cube engin
  Run 'assaultcube' to play (requires an X11 display, e.g. termux-x11).
  Run 'assaultcube-server' to start a dedicated server.
 Filename: dists/stable/extras/binary-aarch64/assaultcube_1.3.1_aarch64.deb
-Size: 42933936
-MD5Sum: b2ffa4a01da83ade1fcae141240de7b9
-SHA1: c420831839602d4e1881882c0e614ec973d7be82
-SHA256: 124ea99c5a93335837600f75d96aab97d7de936b42030b57ff91e68562a75bd4
-SHA512: cd21fa3a6f4f5d7a4b82757c454a0bf33b0eeb6987b22d78405c6a2e08bb39c4fec12fcbd51ba82df664e02026c8a91504a1bbe93505cbb14cf97a6f21861808
+Size: 42932956
+MD5Sum: 6ef163f09a7da109d63619a9a49bded6
+SHA1: ebf7a6af79652ce478838dfe63f57e5dc4ef5486
+SHA256: a88ecb641076c98bf573832085e08ccd05169d83e205f4983ed348c7fffc648c
+SHA512: cbcf3f190c9cbafc7523f3107e5cb4529806d8b96ec68501beef977d0c12dc4dc8bee26d5f848184e9fac32c6ac6090e30628cabfc921a9c095e11ebeb10fad6
 

@@ -7,15 +7,25 @@ AC_HOME="${HOME}/.assaultcube/v1.3"
 
 export DISPLAY="${DISPLAY:-:0}"
 
-# Usa el GPU Mali del dispositivo mediante virgl/ANGLE-Vulkan en lugar de llvmpipe.
-# El servidor se reinicia en cada arranque: una conexion anterior cortada deja
-# el socket presente, pero el renderer muere con "lost connection".
-VSERVER="${PREFIX}/bin/virgl_test_server_android"
-VSOCK="${PREFIX}/tmp/.virgl_test"
-restart_virgl() {
-    [ -x "$VSERVER" ] || return 0
+# GPU rendering is needed for usable FPS. ANGLE in virgl_test_server_android
+# must see Android's /system/lib64 first; otherwise it fails with
+# "cannot find libbinder_ndk.so" (--angle-gl) or loses the render connection.
+AC_GL_MODE="${AC_GL:-virgl}"
+AC_VIRGL_BACKEND="${AC_VIRGL_BACKEND:-vulkan}"   # vulkan | gl | null
+VIRGL_LOG="${AC_VIRGL_LOG:-${PREFIX}/tmp/virgl_test_server.log}"
 
-    # Cierra cualquier servidor virgl que ya este corriendo.
+start_virgl() {
+    VSERVER="${PREFIX}/bin/virgl_test_server_android"
+    VSOCK="${PREFIX}/tmp/.virgl_test"
+    [ -x "$VSERVER" ] || return 1
+
+    case "$AC_VIRGL_BACKEND" in
+        gl)     BACKEND_OPT="--angle-gl" ;;
+        vulkan) BACKEND_OPT="--angle-vulkan" ;;
+        null)   BACKEND_OPT="--angle-null" ;;
+        *)      BACKEND_OPT="--angle-vulkan" ;;
+    esac
+
     for p in $(pidof virgl_test_server_android 2>/dev/null || true); do
         kill "$p" 2>/dev/null || true
     done
@@ -29,20 +39,45 @@ restart_virgl() {
     done
 
     rm -f "$VSOCK"
-    nohup "$VSERVER" --angle-vulkan --multi-clients >/dev/null 2>&1 &
+    LD_LIBRARY_PATH="/system/lib64:${PREFIX}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}" \
+        nohup "$VSERVER" $BACKEND_OPT --multi-clients $AC_VIRGL_OPTS \
+        >"$VIRGL_LOG" 2>&1 &
+
     for i in 1 2 3 4 5 6 7 8 9 10; do
         [ -S "$VSOCK" ] && break
         sleep 0.5
     done
-    if [ -S "$VSOCK" ]; then
-        export GALLIUM_DRIVER=virpipe
-        export MESA_GL_VERSION_OVERRIDE=4.6
-        export MESA_GLSL_VERSION_OVERRIDE=460
+
+    if [ -S "$VSOCK" ] && pidof virgl_test_server_android >/dev/null 2>&1; then
+        return 0
     fi
+
+    echo "virgl_test_server_android failed to start ($AC_VIRGL_BACKEND)." >&2
+    tail -20 "$VIRGL_LOG" >&2 2>/dev/null || true
+    return 1
 }
-restart_virgl
+
+use_software() {
+    export LIBGL_ALWAYS_SOFTWARE=1
+    export GALLIUM_DRIVER="${GALLIUM_DRIVER:-llvmpipe}"
+    export MESA_GL_VERSION_OVERRIDE="${MESA_GL_VERSION_OVERRIDE:-2.1}"
+    unset MESA_GLSL_VERSION_OVERRIDE
+}
+
+if [ "$AC_GL_MODE" = "software" ]; then
+    use_software
+else
+    if ! start_virgl; then
+        echo "Run 'AC_GL=software assaultcube' only if you accept slow llvmpipe." >&2
+        exit 1
+    fi
+    unset LIBGL_ALWAYS_SOFTWARE
+    export GALLIUM_DRIVER=virpipe
+    export MESA_GL_VERSION_OVERRIDE=4.6
+    export MESA_GLSL_VERSION_OVERRIDE=460
+    export MESA_NO_ERROR=1
+fi
 
 mkdir -p "$AC_HOME"
-
 cd "$AC_SHARE"
 exec "$AC_SHARE/native_client" --home="$AC_HOME" --init "$@"
