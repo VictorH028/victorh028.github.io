@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://media1.tenor.com/m/TKY6DiilJ5wAAAAC/trofeo-pin-brawl-stars.gif" width="200" alt="Trofeo" />
+![copa](./.img/salida.gif) 
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Rubik+Wet+Paint&size=35&pause=1000&color=0000FF&background=13520F00&center=true&vCenter=false&repeat=&random=&width=500&lines=version+3.13+2026" alt="Typing SVG" /></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=Rubik+Wet+Paint&size=35&pause=1000&color=0000FF&background=13520F00&center=true&vCenter=false&repeat=&random=&width=500&lines=Salon+de+la+fama" alt="Typing SVG" /></a>
 
 </div>
 
