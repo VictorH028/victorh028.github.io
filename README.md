@@ -6,14 +6,14 @@
 
 </div>
 
-## Paquetes
+# ☢️  Paquetes
 
 | Paquete      | Descripción                                                                                              |
 |--------------|----------------------------------------------------------------------------------------------------------|
 | assaultcube  | FPS multijugador rápido y gratuito basado en el motor Cube; incluye cliente y servidor nativos para Termux. |
 | mangohud     | Overlay de Vulkan para monitorear FPS, temperaturas y carga de CPU/GPU, con build para Termux.            |
 
-## Cómo descargar
+## 🔽 Cómo descargar
 
 Agrega el repositorio de paquetes a Termux:
 
