@@ -11,9 +11,9 @@ Description: AssaultCube is a fast, free multiplayer FPS based on the Cube engin
  Run 'assaultcube' to play (requires an X11 display, e.g. termux-x11).
  Run 'assaultcube-server' to start a dedicated server.
 Filename: dists/stable/extras/binary-aarch64/assaultcube_1.3.1_aarch64.deb
-Size: 42933200
-MD5Sum: 2acf97a1ab1f8ce8709f0fd2bc2a4c83
-SHA1: 7404938139c9f74ffd3af6b3f6988dee605e08ca
-SHA256: e612e2bde9a4c2a8d1284180a02b0232e74c5d75c0de87a087125e55576d9afa
-SHA512: 59aff5ce7a99abed886c7e299208c33c7ce5b6011d637e80a90bfea07dc4888cfea34c2447690c77429ad29cebbf21d41f1bc2c2753508da60d46d89ba4a86cc
+Size: 42932300
+MD5Sum: 0bc7bcf706e02d82720a25465db2d1cb
+SHA1: 0045705ac6db4ce5a763d3c5ac0c0e22a8984526
+SHA256: debdd4542d266facfbb2263c47b4833ff1cba645fcbc3d29dcb2ff58e6f21d95
+SHA512: cfdd44d151d79d94c09d7bfa280a37949edd7e98c5568366e9d503d622163d1b86078774316649f191dd414fbc6f7ea685aa31e34086be0f08d9c01ce8c69357
 

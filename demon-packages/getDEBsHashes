@@ -1,0 +1,36 @@
+#!/bin/bash
+#Origin: Termux
+#Label: Termux
+#Suite: stable
+#Codename: stable
+#Architectures: aarch64
+#Components: extras
+#Description: Termux packages
+#Date: $(date -R)
+
+set -e
+
+Pkgs=$(find dists -type f -name "Packages" | sort)
+
+hash_cmd() {
+  case "$1" in
+    MD5Sum) md5sum ;;
+    SHA1) sha1sum ;;
+    SHA256) sha256sum ;;
+    SHA512) sha512sum ;;
+    *) echo "Algoritmo no soportado: $1" >&2; return 1 ;;
+  esac
+}
+
+for t in MD5Sum SHA1 SHA256 SHA512; do
+  echo "$t:"
+  for i in $Pkgs; do
+    for f in "$i" "$i.xz"; do
+      [ -f "$f" ] || continue
+      sum=$(hash_cmd "$t" < "$f" | awk '{print $1}')
+      size=$(stat --format=%s "$f")
+      name=${f#dists/stable/}
+      echo " $sum $size $name"
+    done
+  done
+done
