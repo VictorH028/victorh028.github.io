@@ -1,37 +1,99 @@
-#!/bin/bash
-#This file have to be in the same path that file Release
-your_key_id="Ivam3"
+#!/data/data/com.termux/files/usr/bin/bash
+set -euo pipefail
 
-usage(){
-  echo -en """usage: $0 [option] [argument]\n\nOPTIONS |  ARGUMENT  |  DESCRIPTION\n h\t\t\t Run this menu\n u\t     id_name\t GPG signed identificator\n a\t   sign|create\t sign=to sign files\n\t\t\t create=to create a new gpg key\n"""
-   exit 1
+# Firma los metadatos del repo Termux (dists/stable/Release).
+
+REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+RELEASE_FILE="$REPO_DIR/dists/stable/Release"
+OUT_DIR="$REPO_DIR/dists/stable"
+DEFAULT_KEY="7A44A83BBF52C2F69FB303766FAFE5A8E8252491"
+KEY_ID="$DEFAULT_KEY"
+ACTION="sign"
+
+usage() {
+  cat <<EOF
+Uso: $0 [-a sign|create|recreate|export] [-u key_id] [-h]
+
+Opciones:
+  -a sign|create|recreate|export
+                  sign     = firma Release (por defecto)
+                  create   = genera una clave GPG nueva (interactivo)
+                  recreate = alias de create (útil si olvidaste la contraseña)
+                  export   = exporta la clave pública a demon-packages-key.asc
+  -u key_id       ID/fingerprint de la clave GPG a usar
+                  (default: $DEFAULT_KEY)
+  -h              muestra esta ayuda
+
+Ejemplos:
+  $0
+  $0 -a sign -u 1C8AAA6AC42763DA089045DD10B58271776F1845
+  $0 -a recreate
+  $0 -a export -u NUEVO_KEY_ID
+  $0 -a sign -u NUEVO_KEY_ID
+
+Nota: si olvidaste la contraseña de una clave GPG, no se puede recuperar.
+Hay que crear una clave nueva, exportarla, firmar el repo con ella y
+actualizar la clave pública en los dispositivos clientes.
+EOF
+  exit 1
 }
 
-[[ $# -eq 0 ]] && { usage; }
-while getopts g:a:u:h opts; do
-  case $opts in
-    h|*) usage ;;
-    u) your_key_id=$OPTARG ;;
-    a) action=$OPTARG ;;
+while getopts ":a:u:h" opt; do
+  case "$opt" in
+    a) ACTION="$OPTARG" ;;
+    u) KEY_ID="$OPTARG" ;;
+    h) usage ;;
+    *) usage ;;
   esac
-done 
+done
 
-[[ $action = create ]] && {
-  #Generate key
+command -v gpg >/dev/null 2>&1 || { echo "Error: gpg no está instalado (pkg install gnupg)." >&2; exit 1; }
+
+if [[ "$ACTION" == "create" || "$ACTION" == "recreate" ]]; then
+  echo "Se va a generar una nueva clave GPG."
+  echo "Nota: si olvidaste la contraseña de la clave anterior, no se puede recuperar; hay que crear una nueva."
+  echo
   gpg --full-generate-key
-  #Export key 
-  gpg --armor --export $your_key_id > demon-packages-key.asc
-  #Confirm if it exist
-  gpg --list-keys
-}
+  echo
+  echo "Claves secretas disponibles (usa el ID/fingerprint de la nueva clave):"
+  gpg --list-secret-keys --keyid-format LONG
+  echo
+  echo "Siguientes pasos (reemplaza NUEVO_KEY_ID):"
+  echo "  $0 -a export -u NUEVO_KEY_ID"
+  echo "  $0 -a sign   -u NUEVO_KEY_ID"
+  echo
+  echo "Después publica/commitea:"
+  echo "  demon-packages-key.asc"
+  echo "  dists/stable/InRelease"
+  echo "  dists/stable/Release.gpg"
+  echo
+  echo "Y en los clientes actualiza la clave pública e instala:"
+  echo "  curl -fsSL \"https://raw.githubusercontent.com/VictorH028/victorh028.github.io/refs/heads/gh-pages/demon-packages/demon-packages-key.asc\" | gpg --dearmor | tee \"\$PREFIX/etc/apt/trusted.gpg.d/demon.gpg\" >/dev/null"
+  echo "  apt clean && apt update"
+  exit 0
+fi
 
-#Sign Release file
-gpg --default-key $your_key_id -abs -o Release.gpg Release
-gpg --default-key $your_key_id --clearsign -o InRelease Release
+if [[ "$ACTION" == "export" ]]; then
+  gpg --armor --export "$KEY_ID" > "$REPO_DIR/demon-packages-key.asc"
+  gpg --list-keys "$KEY_ID"
+  echo "Clave pública exportada a: $REPO_DIR/demon-packages-key.asc"
+  exit 0
+fi
 
-echo """
-[W]: Dont forget download the key in users device :
+[[ "$ACTION" == "sign" ]] || { echo "Acción no válida: $ACTION" >&2; usage; }
+[[ -f "$RELEASE_FILE" ]] || { echo "Error: no existe $RELEASE_FILE" >&2; exit 1; }
 
-curl -fsSL "https://raw.githubusercontent.com/VictorH028/victorh028.github.io/refs/heads/gh-pages/demon-packages/demon-packages-key.asc"| gpg --dearmor|tee "\$PREFIX/etc/apt/trusted.gpg.d/demon.gpg" >/dev/null && apt update
-"""
+mkdir -p "$OUT_DIR"
 
+# InRelease (clearsigned) es el que usa apt como fuente principal.
+gpg --default-key "$KEY_ID" --yes --clearsign -o "$OUT_DIR/InRelease" "$RELEASE_FILE"
+# Release.gpg (detached) para compatibilidad.
+gpg --default-key "$KEY_ID" --yes -abs -o "$OUT_DIR/Release.gpg" "$RELEASE_FILE"
+
+echo "Firmado OK con la clave: $KEY_ID"
+echo "  $OUT_DIR/InRelease"
+echo "  $OUT_DIR/Release.gpg"
+echo
+echo "Después de publicar los cambios, en el cliente:"
+echo "  curl -fsSL \"https://raw.githubusercontent.com/VictorH028/victorh028.github.io/refs/heads/gh-pages/demon-packages/demon-packages-key.asc\" | gpg --dearmor | tee \"\$PREFIX/etc/apt/trusted.gpg.d/demon.gpg\" >/dev/null"
+echo "  apt clean && apt update"
